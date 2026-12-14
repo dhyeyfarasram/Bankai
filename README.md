@@ -1,4 +1,4 @@
-# BankAI – Phase 1: Auth + RBAC foundation
+
 
 ## Run it
     python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
