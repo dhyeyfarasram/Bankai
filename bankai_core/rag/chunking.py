@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from bankai_core.guardrails import scan_document
+
 from .access import roles_for
 
 
@@ -63,6 +65,10 @@ def pack_paragraphs(section: str, max_chars: int) -> list[str]:
 def chunk_document(doc_id: str, raw: str, max_chars: int = 700) -> list[Chunk]:
     meta, body = parse_document(raw)
     roles = roles_for(meta["access"])
+    findings = scan_document(body)
+    if findings:
+        # Fail closed: refuse to load a document that talks to the model.
+        raise ValueError(f"Document {doc_id!r} contains instruction-like text: {findings}")
     pieces = [p for s in split_sections(body) for p in pack_paragraphs(s, max_chars)]
     return [Chunk(f"{doc_id}#{i}", doc_id, meta["title"], text, roles)
             for i, text in enumerate(pieces)]

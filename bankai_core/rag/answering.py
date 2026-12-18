@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from pydantic import BaseModel, ValidationError
 
+from bankai_core.guardrails import check_input, redact_pii
 from bankai_core.llm import LLMClient
 from .retriever import Hit, Retriever, tokenize
 
@@ -30,7 +31,11 @@ ABSTAIN_MESSAGE = ("I don't have enough information to answer that. "
 REJECT_MESSAGE = ("I couldn't produce an answer I can verify against our "
                   "documents. Please contact customer support.")
 
-MIN_SUPPORT = 0.6   # share of answer words that must appear in cited text
+MIN_SUPPORT = 0.6    # share of answer words that must appear in cited text
+BLOCK_MESSAGES = {
+    "prompt_injection": "I can't help with that request.",
+    "out_of_scope": "I can only help with questions about our banking products and policies.",
+}
 
 
 class ModelReply(BaseModel):
@@ -40,10 +45,11 @@ class ModelReply(BaseModel):
 
 @dataclass
 class AnswerResult:
-    status: str                 # "answered" | "abstained" | "rejected"
+    status: str                 # "answered" | "abstained" | "rejected" | "blocked"
     message: str
     citations: list[str] = field(default_factory=list)
     reason: str = ""            # machine-readable, for logs/metrics (Phase 5)
+    coverage: float | None = None   # question-word coverage of cited text (signal only)
 
 
 # ---------- helpers ----------
@@ -73,6 +79,16 @@ def _stem(token: str) -> str:
     return token[:-1] if len(token) > 3 and token.endswith("s") and not token.endswith("ss") else token
 
 
+def question_coverage(question: str, cited: list) -> float:
+    """Does the cited text even talk about what was ASKED? (catches answers that
+    are faithful to a real chunk but respond to a different question)"""
+    q = {_stem(t) for t in tokenize(question)}
+    if not q:
+        return 1.0
+    ctx = {_stem(t) for c in cited for t in tokenize(f"{c.title} {c.text}")}
+    return len(q & ctx) / len(q)
+
+
 def support_ratio(answer: str, context: str) -> float:
     words = {_stem(t) for t in tokenize(answer)}
     if not words:
@@ -84,6 +100,12 @@ def support_ratio(answer: str, context: str) -> float:
 # ---------- main entry point ----------
 def answer_question(question: str, role: str, retriever: Retriever,
                     llm: LLMClient, min_score: float) -> AnswerResult:
+    # Input guardrail: block attacks, redact PII BEFORE anything else sees it.
+    verdict = check_input(question)
+    if not verdict.allowed:
+        return AnswerResult("blocked", BLOCK_MESSAGES[verdict.reason], reason=verdict.reason)
+    question = verdict.sanitized
+
     hits = retriever.search(question, role=role, k=3)
 
     # Layer 1: weak retrieval -> abstain, don't even ask the model.
@@ -110,4 +132,11 @@ def answer_question(question: str, role: str, retriever: Retriever,
     if support_ratio(reply.answer, cited_text) < MIN_SUPPORT:
         return AnswerResult("rejected", REJECT_MESSAGE, reason="low_support")
 
-    return AnswerResult("answered", reply.answer, citations=reply.citations, reason="ok")
+    # NOT a gate: measured on 10 legit + 3 wrong-topic questions, lexical coverage
+    # could not separate them (legit paraphrases scored 0.20-0.25, a wrong-topic
+    # answer 0.50). Recorded for metrics; a better test is an LLM judge (Phase 4b).
+    coverage = question_coverage(question, [by_id[c] for c in reply.citations])
+
+    # Output guardrail: never let PII through, even if the model produced it.
+    return AnswerResult("answered", redact_pii(reply.answer),
+                        citations=reply.citations, reason="ok", coverage=coverage)
