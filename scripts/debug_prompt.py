@@ -35,4 +35,6 @@ print("prompt size:", len(SYSTEM_PROMPT) + len(user_prompt), "characters")
 headers = {"Authorization": f"Bearer {cfg.llm_api_key}"} if cfg.llm_api_key else {}
 r = httpx.post(url, json=body, headers=headers, timeout=cfg.llm_timeout_seconds)
 print("\nSTATUS:", r.status_code)
+print("rate-limit headers:", {k: v for k, v in r.headers.items()
+                            if k.lower().startswith(("x-ratelimit", "retry-after"))})
 print(r.text[:1500])

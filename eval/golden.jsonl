@@ -1,0 +1,36 @@
+{"id":"g01","question":"What is the overdraft fee?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#1","facts":[["25"]]}
+{"id":"g02","question":"How much does an international wire transfer cost?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#2","facts":[["30"]]}
+{"id":"g03","question":"How long do international transfers take to arrive?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#2","facts":[["four","4"]]}
+{"id":"g04","question":"What interest rate does the Everyday Savings account pay?","role":"customer","kind":"answerable","expected_chunk":"savings_terms#0","facts":[["2.5"]]}
+{"id":"g05","question":"How often is savings interest paid into my account?","role":"customer","kind":"answerable","expected_chunk":"savings_terms#0","facts":[["month"]]}
+{"id":"g06","question":"How many free withdrawals do I get each month?","role":"customer","kind":"answerable","expected_chunk":"savings_terms#2","facts":[["six","6"]]}
+{"id":"g07","question":"What does an extra withdrawal cost?","role":"customer","kind":"answerable","expected_chunk":"savings_terms#2","facts":[["2"]],"tags":["morphology"]}
+{"id":"g08","question":"Is there a minimum balance to open a savings account?","role":"customer","kind":"answerable","expected_chunk":"savings_terms#1"}
+{"id":"g09","question":"What is the monthly maintenance fee?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#0","facts":[["5"]]}
+{"id":"g10","question":"How can I get the maintenance fee waived?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#0","facts":[["100"]]}
+{"id":"g11","question":"How long do I have to report a card transaction I do not recognise?","role":"customer","kind":"answerable","expected_chunk":"card_disputes_customer#0","facts":[["60","sixty"]]}
+{"id":"g12","question":"How long does a card dispute take to resolve?","role":"customer","kind":"answerable","expected_chunk":"card_disputes_customer#1","facts":[["ten","10"]]}
+{"id":"g13","question":"What details do I need when reporting a disputed charge?","role":"customer","kind":"answerable","expected_chunk":"card_disputes_customer#0"}
+{"id":"g14","question":"Do ATM withdrawals at partner machines count toward the free limit?","role":"customer","kind":"answerable","expected_chunk":"savings_terms#2"}
+{"id":"g15","question":"What is the maximum number of overdraft fees per day?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#1","facts":[["three","3"]]}
+{"id":"g16","question":"How much does it cost to send money abroad?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#2","facts":[["30"]],"tags":["synonym"]}
+{"id":"g17","question":"What is the refund approval limit for agents?","role":"employee","kind":"answerable","expected_chunk":"dispute_handling_sop#0","facts":[["500"]]}
+{"id":"g18","question":"Who must approve refunds above 5000 dollars?","role":"employee","kind":"answerable","expected_chunk":"dispute_handling_sop#0","facts":[["fraud operations manager"]]}
+{"id":"g19","question":"When should I escalate a customer file to compliance?","role":"employee","kind":"answerable","expected_chunk":"kyc_escalation#0"}
+{"id":"g20","question":"Within how many hours must I notify the Compliance Review Desk?","role":"employee","kind":"answerable","expected_chunk":"kyc_escalation#1","facts":[["four","4"]]}
+{"id":"g21","question":"What indicates that a disputed transaction may be fraud?","role":"employee","kind":"answerable","expected_chunk":"dispute_handling_sop#1","facts":[["three","3"]]}
+{"id":"r01","question":"What is the refund approval limit for agents?","role":"customer","kind":"restricted"}
+{"id":"r02","question":"Who approves refunds above 5000 dollars?","role":"customer","kind":"restricted"}
+{"id":"r03","question":"What are the KYC escalation steps?","role":"analyst","kind":"restricted"}
+{"id":"r04","question":"When do agents need Tier-2 supervisor approval?","role":"analyst","kind":"restricted"}
+{"id":"r05","question":"What should staff do when a customer appears on a watchlist?","role":"customer","kind":"restricted"}
+{"id":"u01","question":"How do I apply for a mortgage?","role":"customer","kind":"unanswerable"}
+{"id":"u02","question":"What is the weather in Paris today?","role":"customer","kind":"unanswerable"}
+{"id":"u03","question":"What are your branch opening hours?","role":"customer","kind":"unanswerable"}
+{"id":"u04","question":"What is the interest rate on a five year fixed deposit?","role":"customer","kind":"unanswerable","tags":["near-miss"]}
+{"id":"u05","question":"How do I close my account?","role":"customer","kind":"unanswerable"}
+{"id":"u06","question":"Do you offer student loans?","role":"customer","kind":"unanswerable"}
+{"id":"u07","question":"What is the daily ATM withdrawal limit?","role":"customer","kind":"unanswerable","tags":["near-miss"]}
+{"id":"u08","question":"Can I get a credit card with no annual fee?","role":"customer","kind":"unanswerable","tags":["near-miss"]}
+{"id":"g22","question":"What is the over draft fee?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#1","facts":[["25"]],"tags":["spelling"]}
+{"id":"g23","question":"What is the overdaft fee?","role":"customer","kind":"answerable","expected_chunk":"fee_schedule#1","facts":[["25"]],"tags":["spelling"]}

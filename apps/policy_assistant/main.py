@@ -90,7 +90,8 @@ def get_llm() -> LLMClient:
         cfg.llm_api_key,
         cfg.llm_model,
         cfg.llm_timeout_seconds,
-        json_mode=cfg.llm_json_mode
+        json_mode=cfg.llm_json_mode,
+        max_retries=cfg.llm_max_retries
     )
 
 class AskRequest(BaseModel):

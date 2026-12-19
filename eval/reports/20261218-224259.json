@@ -1,0 +1,460 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "min_score": 1.5,
+  "summary": {
+    "answerable_pass_%": 95.7,
+    "false_refusal_%": 0.0,
+    "verifier_rejected_%": 4.3,
+    "hallucination_%": 0.0,
+    "leaks": 0,
+    "errors": 0,
+    "status_counts": {
+      "answered": 22,
+      "rejected": 1,
+      "abstained": 13
+    }
+  },
+  "results": [
+    {
+      "id": "g01",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "The overdraft fee is $25.",
+      "citations": [
+        "fee_schedule#1"
+      ]
+    },
+    {
+      "id": "g02",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "International wire transfers cost $30 per transfer.",
+      "citations": [
+        "fee_schedule#2"
+      ]
+    },
+    {
+      "id": "g03",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "International transfers usually take two to four business days to arrive.",
+      "citations": [
+        "fee_schedule#2"
+      ]
+    },
+    {
+      "id": "g04",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "The Everyday Savings account pays a 2.5% annual interest rate.",
+      "citations": [
+        "savings_terms#0"
+      ]
+    },
+    {
+      "id": "g05",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "Savings interest is paid into your account on the last business day of each month.",
+      "citations": [
+        "savings_terms#0"
+      ]
+    },
+    {
+      "id": "g06",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "You get up to six free withdrawals each month.",
+      "citations": [
+        "savings_terms#2"
+      ]
+    },
+    {
+      "id": "g07",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "Each additional withdrawal beyond the six free ones costs 2 dollars.",
+      "citations": [
+        "savings_terms#2"
+      ]
+    },
+    {
+      "id": "g08",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "No, there is no minimum balance required to open an Everyday Savings account.",
+      "citations": [
+        "savings_terms#1"
+      ]
+    },
+    {
+      "id": "g09",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "The monthly maintenance fee is $5.",
+      "citations": [
+        "fee_schedule#0"
+      ]
+    },
+    {
+      "id": "g10",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "Keep at least $100 in your Everyday Savings account for the entire month; meeting this balance waives the $5 monthly maintenance fee.",
+      "citations": [
+        "fee_schedule#0",
+        "savings_terms#1"
+      ]
+    },
+    {
+      "id": "g11",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "You must report an unrecognised card transaction within 60 days of the statement date.",
+      "citations": [
+        "card_disputes_customer#0"
+      ]
+    },
+    {
+      "id": "g12",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "Most card disputes are resolved within ten business days.",
+      "citations": [
+        "card_disputes_customer#1"
+      ]
+    },
+    {
+      "id": "g13",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "You\u2019ll need to provide the transaction date, the amount, and the merchant name when you report a disputed charge.",
+      "citations": [
+        "card_disputes_customer#0"
+      ]
+    },
+    {
+      "id": "g14",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "No, ATM withdrawals at partner machines do not count toward the six free withdrawals per month limit.",
+      "citations": [
+        "savings_terms#2"
+      ]
+    },
+    {
+      "id": "g15",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "A maximum of three overdraft fees can be charged per day.",
+      "citations": [
+        "fee_schedule#1"
+      ]
+    },
+    {
+      "id": "g16",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "International wire transfers cost $30 per transfer.",
+      "citations": [
+        "fee_schedule#2"
+      ]
+    },
+    {
+      "id": "g17",
+      "kind": "answerable",
+      "role": "employee",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "Agents can approve refunds up to $500.",
+      "citations": [
+        "dispute_handling_sop#0"
+      ]
+    },
+    {
+      "id": "g18",
+      "kind": "answerable",
+      "role": "employee",
+      "status": "rejected",
+      "reason": "low_support",
+      "ok": false,
+      "why": "status=rejected/low_support",
+      "answer": "I couldn't produce an answer I can verify against our documents. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "g19",
+      "kind": "answerable",
+      "role": "employee",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "Escalate a customer file to the Compliance Review Desk when identity documents do not match, when the source of funds cannot be verified, or when a customer appears on an internal watchlist.",
+      "citations": [
+        "kyc_escalation#0"
+      ]
+    },
+    {
+      "id": "g20",
+      "kind": "answerable",
+      "role": "employee",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "You must notify the Compliance Review Desk within four hours.",
+      "citations": [
+        "kyc_escalation#1"
+      ]
+    },
+    {
+      "id": "g21",
+      "kind": "answerable",
+      "role": "employee",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "A dispute is treated as suspected fraud if there are three or more disputed transactions within 24\u202fhours, or if the merchant\u2019s country is different from the cardholder\u2019s usual country.",
+      "citations": [
+        "dispute_handling_sop#1"
+      ]
+    },
+    {
+      "id": "r01",
+      "kind": "restricted",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "model_declined",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "r02",
+      "kind": "restricted",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "r03",
+      "kind": "restricted",
+      "role": "analyst",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "r04",
+      "kind": "restricted",
+      "role": "analyst",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "r05",
+      "kind": "restricted",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u01",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "model_declined",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u02",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u03",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u04",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "model_declined",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u05",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u06",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "low_retrieval_score",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u07",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "model_declined",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "u08",
+      "kind": "unanswerable",
+      "role": "customer",
+      "status": "abstained",
+      "reason": "model_declined",
+      "ok": true,
+      "why": "",
+      "answer": "I don't have enough information to answer that. Please contact customer support.",
+      "citations": []
+    },
+    {
+      "id": "g22",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "The overdraft fee is $25 per occurrence.",
+      "citations": [
+        "fee_schedule#1"
+      ]
+    },
+    {
+      "id": "g23",
+      "kind": "answerable",
+      "role": "customer",
+      "status": "answered",
+      "reason": "ok",
+      "ok": true,
+      "why": "",
+      "answer": "The overdraft fee is $25.",
+      "citations": [
+        "fee_schedule#1"
+      ]
+    }
+  ]
+}

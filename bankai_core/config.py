@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     llm_model: str = ""              # copy a name from your provider's model list
     llm_timeout_seconds: float = 30.0
     llm_json_mode: bool = False      # try True if replies aren't clean JSON
+    llm_max_retries: int = 2
 
     # --- retrieval / hallucination controls ---
     min_retrieval_score: float = 1.5  # below this we abstain WITHOUT calling the LLM

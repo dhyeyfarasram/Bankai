@@ -72,3 +72,49 @@ def test_unexpected_response_shapes_become_llmerror(payload):
 def test_non_json_body_becomes_llmerror():
     with pytest.raises(LLMError):
         make_client(lambda r: httpx.Response(200, text="<html>oops</html>")).complete("s", "u")
+
+
+# ---------------- retry behaviour ----------------
+def retry_client(responses, **kw):
+    calls, sleeps = [], []
+    it = iter(responses)
+
+    def handler(request):
+        calls.append(1)
+        return next(it)
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    c = OpenAICompatClient("http://x/v1", "", "m", http_client=http,
+                           sleep_fn=sleeps.append, **kw)
+    return c, calls, sleeps
+
+
+OK = httpx.Response(200, json={"choices": [{"message": {"content": "done"}}]})
+
+
+def test_429_is_retried_and_retry_after_is_honored():
+    c, calls, sleeps = retry_client([httpx.Response(429, headers={"retry-after": "3"}), OK])
+    assert c.complete("s", "u") == "done"
+    assert len(calls) == 2 and sleeps == [3.0]
+
+
+def test_backoff_when_no_retry_after_header():
+    c, calls, sleeps = retry_client([httpx.Response(429)] * 3, max_retries=2)
+    with pytest.raises(LLMError, match="429"):
+        c.complete("s", "u")
+    assert len(calls) == 3 and sleeps == [1.0, 2.0]
+
+
+def test_client_errors_like_400_are_not_retried():
+    c, calls, sleeps = retry_client([httpx.Response(400)])
+    with pytest.raises(LLMError, match="400"):
+        c.complete("s", "u")
+    assert len(calls) == 1 and sleeps == []
+
+
+def test_wait_longer_than_cap_is_not_waited():
+    c, calls, sleeps = retry_client([httpx.Response(429, headers={"retry-after": "120"})],
+                                    max_wait=20.0)
+    with pytest.raises(LLMError, match="429"):
+        c.complete("s", "u")
+    assert len(calls) == 1 and sleeps == []
